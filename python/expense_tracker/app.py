@@ -8,7 +8,7 @@ from exporter import export_expenses
 
 
 def prompt_expense(existing=None):
-    existing = existing or {}
+    existing = dict(existing) if existing is not None else {}
     title = input(f"Title [{existing.get('title', '')}]: ").strip() or existing.get("title", "")
     amount_text = input(f"Amount [{existing.get('amount', '')}]: ").strip()
     amount = float(amount_text) if amount_text else float(existing.get("amount", 0))
